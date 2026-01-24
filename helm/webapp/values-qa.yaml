@@ -1,0 +1,8 @@
+env: qa
+
+image:
+  repository: semever/webapp
+  tag: q1
+
+ingress:
+  host: qa.webapp.local

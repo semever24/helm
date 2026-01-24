@@ -1,0 +1,8 @@
+env: prod
+
+image:
+  repository: yourdockerhub/webapp
+  tag: p1
+
+ingress:
+  host: webapp.company.com

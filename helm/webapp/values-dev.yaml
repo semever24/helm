@@ -1,0 +1,8 @@
+env: dev
+
+image:
+  repository: semever/webapp
+  tag: d1
+
+ingress:
+  host: dev.webapp.local

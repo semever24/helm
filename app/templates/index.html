@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Python E-Commerce Application</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            text-align: center;
+            padding: 18px;
+        }
+
+        .top-banner h1 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .top-banner h2 {
+            font-size: 16px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: #00e6e6;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        nav a:hover {
+            color: #00e6e6;
+        }
+
+        .env-badge {
+            background: #00e6e6;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 70px 20px 30px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #00e6e6;
+            font-weight: 600;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px 22px;
+            background: #00e6e6;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BANNER (Your Content) -->
+<div class="top-banner">
+    <h1>🛒 Python E-Commerce Application</h1>
+    <h2>Environment: {{ env }}</h2>
+</div>
+
+<header>
+    <div class="logo">Shop<span>Kart</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Cart</a>
+        <a href="#">Contact</a>
+    </nav>
+    <div class="env-badge">{{ env }}</div>
+</header>
+
+<section class="hero">
+    <h1>Shop Smarter. Shop Faster.</h1>
+    <p>Experience seamless shopping powered by Python & Kubernetes</p>
+</section>
+
+<section class="products">
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2702/2702602.png">
+        <h3>Wireless Headphones</h3>
+        <p class="price">₹2,999</p>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png">
+        <h3>Smart Watch</h3>
+        <p class="price">₹4,499</p>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1069/1069102.png">
+        <h3>Gaming Mouse</h3>
+        <p class="price">₹1,299</p>
+        <button class="btn">Add to Cart</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 Python E-Commerce Application | DevOps Ready 🚀
+</footer>
+
+</body>
+</html>
