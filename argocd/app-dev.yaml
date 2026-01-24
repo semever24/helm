@@ -5,8 +5,8 @@ metadata:
   namespace: argocd
 spec:
   source:
-    repoURL: https://github.com/YOUR_USERNAME/helm.git
-    path: webapp
+    repoURL: https://github.com/semever24/helm.git
+    path: helm/webapp
     targetRevision: master
     helm:
       valueFiles:
