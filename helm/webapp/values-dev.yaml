@@ -2,7 +2,7 @@ env: dev
 
 image:
   repository: semever/webapp
-  tag: bff0921
+  tag: 570e92c
 
 ingress:
   host: dev.webapp.local
