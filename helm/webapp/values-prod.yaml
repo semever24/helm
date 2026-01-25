@@ -4,7 +4,7 @@ replicaCount: 3
 
 image:
   repository: yourdockerhub/webapp
-  tag: 517bc3f
+  tag: 9eba3fe
 
 ingress:
   host: webapp.company.com
