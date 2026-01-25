@@ -2,7 +2,7 @@ env: qa
 
 image:
   repository: semever/webapp
-  tag: q1
+  tag: PLACEHOLDER
 
 ingress:
   host: qa.webapp.local

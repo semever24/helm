@@ -5,7 +5,7 @@ app = Flask(__name__, template_folder="templates")
 
 @app.route("/")
 def home():
-    env = os.getenv("APP_ENV", "dev").upper()
+    env = os.getenv("APP_ENV", "qa").upper()
     app.logger.info(f"Application running in {env} environment")
     return render_template("index.html", env=env)
 

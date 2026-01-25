@@ -2,7 +2,7 @@ env: prod
 
 image:
   repository: yourdockerhub/webapp
-  tag: p1
+  tag: PLACEHOLDER
 
 ingress:
   host: webapp.company.com

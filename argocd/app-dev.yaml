@@ -12,7 +12,7 @@ spec:
       valueFiles:
         - values-dev.yaml
   destination:
-    server: https://kubernetes.default.svc
+    server: https://56EC86D905F0B945C36555C75093363A.gr7.ap-south-1.eks.amazonaws.com
     namespace: dev
   syncPolicy:
     automated:

@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: semever/webapp
-  tag: "1.0"
+  tag: PLACEHOLDER
 
 service:
   type: LoadBalancer
