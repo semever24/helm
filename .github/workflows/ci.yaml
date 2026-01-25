@@ -5,7 +5,7 @@ on:
     branches:
       - master
     paths-ignore:
-      - 'helm/webapp/values-dev.yaml'
+      - 'helm/webapp/values-*.yaml'
 
 jobs:
   build:
@@ -28,14 +28,18 @@ jobs:
           docker build -t ${{ secrets.DOCKER_USERNAME }}/webapp:${TAG} .
           docker push ${{ secrets.DOCKER_USERNAME }}/webapp:${TAG}
 
-      - name: Update Helm dev image tag
+      - name: Update Helm image tag for all environments
         run: |
-          sed -i "s/tag:.*/tag: ${TAG}/" helm/webapp/values-dev.yaml
+          for file in helm/webapp/values-*.yaml; do
+            echo "Updating $file"
+            sed -i "s/tag:.*/tag: ${TAG}/" "$file"
+          done
 
       - name: Commit Helm values update
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add helm/webapp/values-dev.yaml
-          git commit -m "ci: update image tag to ${TAG}" || echo "No changes to commit"
+          git add helm/webapp/values-*.yaml
+          git diff --cached --quiet && echo "No changes to commit" || \
+          git commit -m "ci: update image tag to ${TAG}"
           git push
