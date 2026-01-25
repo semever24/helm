@@ -7,6 +7,7 @@ app = Flask(__name__, template_folder="templates")
 def home():
     env = os.getenv("APP_ENV", "qa").upper()
     app.logger.info(f"Application running in {env} environment")
+    app.logger.info(f"Application deployed successfully in {env}")
     return render_template("index.html", env=env)
 
 if __name__ == "__main__":
