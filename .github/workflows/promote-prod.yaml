@@ -1,0 +1,29 @@
+name: Promote to Prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Approved image tag for PROD"
+        required: true
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: prod
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update PROD Helm values
+        run: |
+          sed -i "s/tag:.*/tag: ${{ inputs.tag }}/" helm/webapp/values-prod.yaml
+
+      - name: Commit PROD promotion
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add helm/webapp/values-prod.yaml
+          git commit -m "promote(prod): ${{ inputs.tag }}"
+          git push

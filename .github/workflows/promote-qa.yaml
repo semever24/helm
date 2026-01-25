@@ -1,0 +1,29 @@
+name: Promote to QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to promote to QA"
+        required: true
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: qa
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update QA Helm values
+        run: |
+          sed -i "s/tag:.*/tag: ${{ inputs.tag }}/" helm/webapp/values-qa.yaml
+
+      - name: Commit QA promotion
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add helm/webapp/values-qa.yaml
+          git commit -m "promote(qa): ${{ inputs.tag }}"
+          git push
