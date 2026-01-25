@@ -4,7 +4,7 @@ replicaCount: 1
 
 image:
   repository: semever/webapp
-  tag: 517bc3f
+  tag: 9eba3fe
 
 ingress:
   host: dev.webapp.local
