@@ -3,7 +3,7 @@ env: prod
 replicaCount: 3
 
 image:
-  repository: yourdockerhub/webapp
+  repository: semever/webapp
   tag: 7440fd0
 
 ingress:
