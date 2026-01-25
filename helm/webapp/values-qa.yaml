@@ -1,5 +1,7 @@
 env: qa
 
+replicaCount: 2
+
 image:
   repository: semever/webapp
   tag: 7440fd0
